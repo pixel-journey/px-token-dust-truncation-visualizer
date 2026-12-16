@@ -145,3 +145,24 @@ export function countDustAmounts(bps: number, limit: bigint): bigint {
   }
   return n;
 }
+
+/**
+ * Pay floor(pool * shares / total) to each holder.
+ * The sum can be less than the pool. The difference stays in the pool.
+ */
+export function floorRemainder(
+  pool: bigint,
+  shares: readonly bigint[],
+): { paid: bigint; leftover: bigint } {
+  assertAmount(pool);
+  if (shares.length === 0) throw new Error("at least one holder");
+  let total = 0n;
+  for (const share of shares) {
+    assertAmount(share);
+    if (share === 0n) throw new Error("a holder share must be positive");
+    total += share;
+  }
+  let paid = 0n;
+  for (const share of shares) paid += rewardShare(pool, share, total);
+  return { paid, leftover: pool - paid };
+}

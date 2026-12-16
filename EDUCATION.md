@@ -137,6 +137,10 @@ Dust on a transfer tax is a different bug from dust inside a pool. `px-token-tra
 
 ---
 
+## Equal floors leave a unit behind
+
+Three holders of one share, pool `100`: each is paid `33`, the sum is `99`, and `1` stays in the pool. `floorRemainder` returns that leftover. Tax plus net is always the starting amount, including when the tax is `0`. [FLOOR-LEFTOVER.md](FLOOR-LEFTOVER.md).
+
 ## What this course will not teach
 
 - A specific asserted value for the 3-hop net (the test does not lock one)

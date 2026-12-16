@@ -1,22 +1,23 @@
-import { describe, expect, it } from "vitest";
-import { minAmountForNonDustTax, taxBps } from "./dust";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { minAmountForNonDustTax, taxBps } from "./dust.ts";
 import {
   isAllDustBand,
   isExactOneTax,
   isMinNonDust,
   isNetUnchanged,
   isUnitBps,
-} from "./dust.flags";
+} from "./dust.flags.ts";
 
 describe("dust flags", () => {
   it("locks the min non-dust amount at 1 bps", () => {
-    expect(isUnitBps(1)).toBe(true);
+    assert.equal(isUnitBps(1), true);
     const min = minAmountForNonDustTax(1);
-    expect(min).toBe(10_000n);
-    expect(taxBps(9_999n, 1).tax).toBe(0n);
-    expect(isNetUnchanged(9_999n, 1)).toBe(true);
-    expect(isAllDustBand(1, 9_999n)).toBe(true);
-    expect(isMinNonDust(10_000n, 1)).toBe(true);
-    expect(isExactOneTax(10_000n, 1)).toBe(true);
+    assert.equal(min, 10_000n);
+    assert.equal(taxBps(9_999n, 1).tax, 0n);
+    assert.equal(isNetUnchanged(9_999n, 1), true);
+    assert.equal(isAllDustBand(1, 9_999n), true);
+    assert.equal(isMinNonDust(10_000n, 1), true);
+    assert.equal(isExactOneTax(10_000n, 1), true);
   });
 });

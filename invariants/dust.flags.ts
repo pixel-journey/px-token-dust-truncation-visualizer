@@ -7,7 +7,7 @@ import {
   isTaxDust,
   minAmountForNonDustTax,
   taxBps,
-} from "./dust";
+} from "./dust.ts";
 
 /** True when tax is exactly 1 unit at this amount and bps. */
 export function isExactOneTax(amount: bigint, bps: number): boolean {

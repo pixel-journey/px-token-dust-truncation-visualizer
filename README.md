@@ -19,6 +19,8 @@
 | [SECURITY.md](SECURITY.md) | Bounds |
 | [SOURCES.md](SOURCES.md) | Official + related |
 
+Three equal shares of a 100 pool pay 99 and leave 1. [FLOOR-LEFTOVER.md](FLOOR-LEFTOVER.md).
+
 ## Composition
 
 Exact non-dust threshold, multi-hop conservation, dust hops that never shrink, pro-rata desk where floors underpay the pool.
